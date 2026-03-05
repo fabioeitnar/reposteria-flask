@@ -6,6 +6,7 @@ pymysql.install_as_MySQLdb()
 from flask import Flask
 from config import Config
 from .extensions import db, login_manager, admin
+from flask_migrate import Migrate
 
 def create_app():
     app = Flask (__name__)
@@ -13,6 +14,8 @@ def create_app():
     
     db.init_app(app)
     login_manager.init_app(app)
+
+    migrate = Migrate(app, db)
     
     admin.init_app(app)
     from .models import User
